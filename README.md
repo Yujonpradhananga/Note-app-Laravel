@@ -11,7 +11,7 @@ A simple and elegant note-taking application built with Laravel 12, featuring JW
 - **Responsive Design** - Clean, mobile-friendly interface
 - **SQLite Database** - Lightweight, file-based database
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 - **Backend**: Laravel 12
 - **Authentication**: JWT (JSON Web Tokens)
@@ -19,19 +19,19 @@ A simple and elegant note-taking application built with Laravel 12, featuring JW
 - **Frontend**: Vanilla JavaScript, HTML5, CSS3
 - **API**: RESTful API endpoints
 
-## 📋 Requirements
+##  Requirements
 
 - PHP 8.1+
 - Composer
 - SQLite3
 - Node.js (optional, for asset compilation)
 
-## 🚀 Installation
+##  Installation
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/laravel-notes-app.git
-cd laravel-notes-app
+git clone https://github.com/Yujonpradhananga/Note-app-Laravel.git
+cd Note-app-Laravel
 ```
 
 ### 2. Install Dependencies
@@ -67,7 +67,7 @@ php artisan serve
 
 The application will be available at `http://localhost:8000`
 
-## 📖 Usage
+##  Usage
 
 ### Getting Started
 
@@ -93,7 +93,7 @@ The application will be available at `http://localhost:8000`
 - Press "Search" to filter notes
 - Click "Clear" to show all notes again
 
-## 🔧 API Endpoints
+##  API Endpoints
 
 ### Authentication
 - `POST /api/register` - Register new user
@@ -113,13 +113,13 @@ Content-Type: application/json
 Authorization: Bearer {jwt_token}
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 laravel-notes-app/
 ├── app/
-│   ├── Http/Controllers/
-│   │   ├── AuthController.php
+│   ├── Http/Controllers/Api
+│   │   ├── ApiController.php
 │   │   └── NotesController.php
 │   └── Models/
 │       ├── User.php
@@ -138,7 +138,7 @@ laravel-notes-app/
 └── README.md
 ```
 
-## 🔒 Security Features
+##  Security Features
 
 - JWT token-based authentication
 - Password hashing with bcrypt
@@ -146,7 +146,7 @@ laravel-notes-app/
 - Input validation and sanitization
 - SQL injection prevention with Eloquent ORM
 
-## 🛠️ Development
+##  Development
 
 ### Running Tests
 ```bash
@@ -176,32 +176,24 @@ php artisan route:clear
 tail -f storage/logs/laravel.log
 ```
 
-## 📱 Browser Compatibility
+##  Browser Compatibility
 
 - Chrome 70+
 - Firefox 65+
 - Safari 12+
 - Edge 79+
 
-## 🤝 Contributing
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
 
-## 📄 License
 
-This project is open-sourced software licensed under the [MIT license](LICENSE).
 
-## 🐛 Known Issues
+##  Known Issues
 
 - Search is case-sensitive
 - No file attachment support yet
 - Limited to text-based notes
 
-## 🚀 Future Enhancements
+##  Future Enhancements
 
 - [ ] Rich text editor
 - [ ] File attachments
@@ -210,15 +202,7 @@ This project is open-sourced software licensed under the [MIT license](LICENSE).
 - [ ] Mobile app
 - [ ] Export functionality
 
-## 📞 Support
 
-If you encounter any issues or have questions, please [open an issue](https://github.com/your-username/laravel-notes-app/issues) on GitHub.
-
-## 🙏 Acknowledgments
-
-- Laravel Community
-- JWT-Auth Package Contributors
-- SQLite Team
 
 ---
 

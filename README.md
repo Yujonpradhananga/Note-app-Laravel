@@ -1,61 +1,225 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Notes App
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A simple and elegant note-taking application built with Laravel 12, featuring JWT authentication and SQLite database. Create, edit, search, and organize your notes with ease.
 
-## About Laravel
+## ✨ Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **User Authentication** - Secure JWT-based registration and login
+- **Note Management** - Create, edit, delete, and view notes
+- **Search Functionality** - Search through your notes by content
+- **Categories** - Organize notes with optional categories
+- **Responsive Design** - Clean, mobile-friendly interface
+- **SQLite Database** - Lightweight, file-based database
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Technologies Used
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend**: Laravel 12
+- **Authentication**: JWT (JSON Web Tokens)
+- **Database**: SQLite
+- **Frontend**: Vanilla JavaScript, HTML5, CSS3
+- **API**: RESTful API endpoints
 
-## Learning Laravel
+## 📋 Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.1+
+- Composer
+- SQLite3
+- Node.js (optional, for asset compilation)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 🚀 Installation
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Clone the Repository
+```bash
+git clone https://github.com/your-username/laravel-notes-app.git
+cd laravel-notes-app
+```
 
-## Laravel Sponsors
+### 2. Install Dependencies
+```bash
+composer install
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 3. Environment Setup
+```bash
+# Copy environment file
+cp .env.example .env
 
-### Premium Partners
+# Generate application key
+php artisan key:generate
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Generate JWT secret
+php artisan jwt:secret
+```
 
-## Contributing
+### 4. Database Setup
+```bash
+# Create SQLite database file
+touch database/database.sqlite
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Run migrations
+php artisan migrate
+```
 
-## Code of Conduct
+### 5. Start the Application
+```bash
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The application will be available at `http://localhost:8000`
 
-## Security Vulnerabilities
+## 📖 Usage
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Getting Started
 
-## License
+1. **Register**: Navigate to `/register` to create a new account
+2. **Login**: Use `/login` to access your dashboard
+3. **Dashboard**: View, create, edit, and manage your notes
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Creating Notes
+
+1. Click "Add New Note" on the dashboard
+2. Fill in the title, optional category, and content
+3. Click "Save Note" to store your note
+
+### Managing Notes
+
+- **Edit**: Click the "Edit" button on any note
+- **Delete**: Click the "Delete" button (with confirmation)
+- **Search**: Use the search bar to find notes by content
+
+### Search Features
+
+- Enter keywords in the search bar
+- Press "Search" to filter notes
+- Click "Clear" to show all notes again
+
+## 🔧 API Endpoints
+
+### Authentication
+- `POST /api/register` - Register new user
+- `POST /api/login` - User login
+- `POST /api/logout` - User logout
+
+### Notes Management
+- `GET /api/notes` - Get all user notes
+- `POST /api/notes` - Create new note
+- `PUT /api/notes/{id}` - Update note
+- `DELETE /api/notes/{id}` - Delete note
+- `GET /api/notes/search?q={query}` - Search notes
+
+### Request Headers
+```
+Content-Type: application/json
+Authorization: Bearer {jwt_token}
+```
+
+## 📁 Project Structure
+
+```
+laravel-notes-app/
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── AuthController.php
+│   │   └── NotesController.php
+│   └── Models/
+│       ├── User.php
+│       └── Note.php
+├── database/
+│   ├── migrations/
+│   └── database.sqlite
+├── resources/views/
+│   ├── layouts/app.blade.php
+│   ├── auth/login.blade.php
+│   ├── auth/register.blade.php
+│   └── dashboard.blade.php
+├── routes/
+│   ├── web.php
+│   └── api.php
+└── README.md
+```
+
+## 🔒 Security Features
+
+- JWT token-based authentication
+- Password hashing with bcrypt
+- CSRF protection
+- Input validation and sanitization
+- SQL injection prevention with Eloquent ORM
+
+## 🛠️ Development
+
+### Running Tests
+```bash
+php artisan test
+```
+
+### Database Operations
+```bash
+# Reset database
+php artisan migrate:fresh
+
+# Create new migration
+php artisan make:migration create_notes_table
+
+# Create new controller
+php artisan make:controller NotesController --api
+```
+
+### Debugging
+```bash
+# Clear application cache
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+
+# View logs
+tail -f storage/logs/laravel.log
+```
+
+## 📱 Browser Compatibility
+
+- Chrome 70+
+- Firefox 65+
+- Safari 12+
+- Edge 79+
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is open-sourced software licensed under the [MIT license](LICENSE).
+
+## 🐛 Known Issues
+
+- Search is case-sensitive
+- No file attachment support yet
+- Limited to text-based notes
+
+## 🚀 Future Enhancements
+
+- [ ] Rich text editor
+- [ ] File attachments
+- [ ] Note sharing
+- [ ] Dark mode theme
+- [ ] Mobile app
+- [ ] Export functionality
+
+## 📞 Support
+
+If you encounter any issues or have questions, please [open an issue](https://github.com/your-username/laravel-notes-app/issues) on GitHub.
+
+## 🙏 Acknowledgments
+
+- Laravel Community
+- JWT-Auth Package Contributors
+- SQLite Team
+
+---
+
+**Made with ❤️ using Laravel 12**
